@@ -1,0 +1,31 @@
+.host {
+  position: relative;
+  overflow: hidden;
+  height: 22rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-panel);
+}
+
+.fallback {
+  overflow: auto;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  color: var(--ink-dim);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+/* The editor is drawn over the plain code once it has loaded. */
+.surface {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.host[data-ready="true"] .surface {
+  visibility: visible;
+}
+
+.host[data-ready="true"] .fallback {
+  visibility: hidden;
+}

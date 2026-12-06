@@ -1,0 +1,87 @@
+/*
+ * Under the logo, in the middle of the top of the window. The captions are on
+ * the left and the cells are low in the frame, so it covers neither.
+ */
+.menu {
+  position: fixed;
+  top: calc(var(--edge) + 3.4rem);
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--rule-strong);
+  background: rgb(8 6 5 / 88%);
+  color: var(--ink-dim);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ember-bright);
+}
+
+.close {
+  padding: 0 0.3em;
+  border: 0;
+  background: none;
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 1.4em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--ink);
+}
+
+.readout {
+  display: flex;
+  gap: 0.8em;
+  min-width: 17em;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.readout span {
+  color: var(--ink-faint);
+  /* Seconds are written with a lower-case s. */
+  text-transform: none;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.buttons button {
+  padding: 0.7em 0.9em;
+  border: 1px solid var(--rule-strong);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.buttons button:hover {
+  border-color: var(--ember);
+  background: var(--ember-wash);
+}
+
+.buttons .play {
+  flex: 1;
+  border-color: var(--ember);
+}
+
+.keys {
+  color: var(--ink-faint);
+}

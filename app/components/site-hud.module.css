@@ -1,0 +1,248 @@
+/*
+ * The instruments are one grid that fills the window: a row along the top, a
+ * row along the bottom, and three columns. The middle column is as wide as
+ * what is in it and the other two share the rest, so the thing in the middle
+ * of a row is in the middle of the window whatever is on either side.
+ */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template:
+    "links logo heap" auto
+    ". . ." 1fr
+    "stage steps source" auto
+    / 1fr auto 1fr;
+  column-gap: 1.5rem;
+  /* The sides are set in as far as the text of the page is, so that the two line up. */
+  padding: var(--edge) var(--gutter);
+  color: var(--ink-dim);
+  pointer-events: none;
+}
+
+/*
+ * The page scrolls underneath the instruments. These fade it out before it
+ * reaches them, so the two never collide.
+ */
+.hud::before,
+.hud::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: calc(var(--edge) * 2 + 3.5rem);
+  content: "";
+}
+
+.hud::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgb(8 6 5 / 92%) 20%, transparent);
+}
+
+.hud::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgb(8 6 5 / 92%) 20%, transparent);
+}
+
+.hud a,
+.hud button {
+  pointer-events: auto;
+}
+
+/* A small bracket in each corner of the window, like the frame of a viewfinder. */
+.corner {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 0 solid var(--rule-strong);
+  z-index: 1;
+}
+
+.topLeft {
+  top: calc(var(--edge) * 0.45);
+  left: calc(var(--edge) * 0.45);
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.topRight {
+  top: calc(var(--edge) * 0.45);
+  right: calc(var(--edge) * 0.45);
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.bottomLeft {
+  bottom: calc(var(--edge) * 0.45);
+  left: calc(var(--edge) * 0.45);
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.bottomRight {
+  right: calc(var(--edge) * 0.45);
+  bottom: calc(var(--edge) * 0.45);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
+/* Each row takes its three columns from the grid of the instruments. */
+.top,
+.bottom {
+  /* Above the fades. */
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+.top {
+  grid-row: 1;
+}
+
+.bottom {
+  grid-row: 3;
+}
+
+/*
+ * The logo's box is centred on the line of the other instruments, but its small
+ * letters fill only the lower part of that box, under the tall "b". Moving it up
+ * by a fifth of its height puts the middle of the small letters on the line.
+ */
+.ember {
+  display: block;
+  grid-column: logo;
+  justify-self: center;
+  color: var(--logo-red);
+  transform: translateY(-20%);
+  transition: filter 300ms var(--ease);
+}
+
+.ember:hover {
+  filter: drop-shadow(0 0 0.5rem rgb(224 78 57 / 70%));
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 1.75rem;
+}
+
+.nav {
+  display: flex;
+  grid-column: links;
+  gap: 2em;
+}
+
+.heap {
+  grid-column: heap;
+  justify-self: end;
+}
+
+.steps {
+  grid-column: steps;
+  justify-self: center;
+}
+
+.nav a {
+  position: relative;
+  text-decoration: none;
+  transition: color 200ms var(--ease);
+}
+
+.nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.45em;
+  left: 0;
+  height: 1px;
+  background: var(--ember);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms var(--ease-out);
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.status {
+  display: flex;
+  grid-column: stage;
+  align-items: center;
+  gap: 0.8em;
+}
+
+.lamp {
+  width: 0.5em;
+  height: 0.5em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.status[data-status="loading"] .lamp {
+  background: var(--amber);
+  animation: blink 700ms steps(2, jump-none) infinite;
+}
+
+.status[data-status="running"] .lamp {
+  background: var(--ember);
+  box-shadow: 0 0 0.7em var(--ember-glow);
+}
+
+.status[data-status="unavailable"] {
+  color: var(--ink);
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.2;
+  }
+}
+
+.provenance {
+  grid-column: source;
+  color: var(--ink-faint);
+  text-align: right;
+}
+
+@media (width < 46rem) {
+  .provenance,
+  /* There is room for two links beside the logo, and the link to the source is the one least needed. */
+  .source {
+    display: none;
+  }
+
+  .nav {
+    gap: 1.4em;
+  }
+
+  /*
+   * The bottom row becomes two: the links that step through a scene in the
+   * middle of the first, and the state of the stage at the left of the second.
+   */
+  .bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 0.9rem;
+  }
+
+  .steps {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .status {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: start;
+  }
+}

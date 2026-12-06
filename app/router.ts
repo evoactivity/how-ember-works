@@ -1,5 +1,6 @@
 import EmbroiderRouter from '@embroider/router';
 
+import { CHAPTERS } from '#app/chapters.ts';
 import config from '#config';
 
 export default class Router extends EmbroiderRouter {
@@ -7,7 +8,11 @@ export default class Router extends EmbroiderRouter {
   rootURL = config.rootURL;
 }
 
-Router.map(function () {});
+Router.map(function () {
+  for (const chapter of CHAPTERS) {
+    this.route(chapter.slug);
+  }
+});
 
 /**
  * Route bundles (lazy-loaded route groups) have no nice API yet.

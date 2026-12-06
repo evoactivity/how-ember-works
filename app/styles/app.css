@@ -1,0 +1,10 @@
+/*
+ * The only global styles: fonts, tokens and the base rules.
+ * Every component and route has its own CSS module beside it.
+ */
+@import "@fontsource-variable/unbounded/index.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
+@import "./tokens.css";
+@import "./base.css";

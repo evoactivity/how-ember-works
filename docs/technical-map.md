@@ -319,6 +319,9 @@ Route rendering was rewritten in 7.5 around a Route Manager API (RFC 1169). The 
 - **A mismatch** removes the nodes up to the end of the enclosing block and builds that part normally.
 - **A non-interactive render** does not run modifiers, so no event listeners are added on the server.
 - **This site is an example.** Its pages are rendered at build time by `vite-ember-ssr` and rehydrated in the browser.
+- **Only the first render pass on the server writes markers.** When a block re-runs on the server, for example because tracked state changed after an awaited promise, the re-run uses the plain tree builder (`NewTreeBuilder.resume` in `G/runtime/lib/vm/update.ts`). Its output has no markers, and the browser then renders that part again beside the server's copy. This was observed while building this site's code blocks, on `ember-source` 7.4.2. The code blocks avoid it by loading the highlighter before the first render.
+- **Rehydration removes what the template did not render.** Attributes the template does not set are removed from an adopted element, and child nodes the template does not create are cleared when the element closes (`willCloseElement` in `rehydrate-builder.ts`). A modifier that fills an empty element on the server therefore has its work removed in the browser. Observed on 7.4.2.
+- **Raw HTML is adopted without being compared.** `__appendHTML` keeps the nodes between the server's `%glmr%` markers whatever the browser's value is. (`rehydrate-builder.ts`)
 
 ## 10. Strengths and weaknesses
 
@@ -350,4 +353,5 @@ Route rendering was rewritten in 7.5 around a Route Manager API (RFC 1169). The 
 - Read the wire format and bytecode examples from a recorded fixture, so they are not copied by hand.
 - Check the "about twenty instructions" figure against a class-based component.
 - Decide how to present the difference between this commit and 7.4.2 for route rendering.
+- Operands that are handles differ between a debug build and a production build. In the fixtures `InvokeStatic` calls handle 8 for the append routine, because a debug build stores two table entries per handle. Decide whether to show these operands or explain them.
 - The loose-mode resolution call sites, `{{mount}}`, and the rehydration builder internals were not re-read at this commit.

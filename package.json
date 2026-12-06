@@ -38,9 +38,18 @@
   "dependencies": {
     "@embroider/macros": "^1.21.4",
     "@embroider/router": "^3.0.6",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/oxanium": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
     "@glimmer/component": "^2.2.1",
     "decorator-transforms": "^2.4.0",
-    "ember-source": "~7.4.2"
+    "ember-modifier": "^4.3.0",
+    "ember-source": "~7.4.2",
+    "modern-monaco": "^0.4.2",
+    "shiki": "^4.6.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@babel/core": "^8.1.5",
@@ -56,6 +65,7 @@
     "@nullvoxpopuli/ember-vite": "2.3.0",
     "@svg-jar/plugin": "^1.1.0",
     "@types/qunit": "^2.19.14",
+    "@types/three": "^0.187.0",
     "@typescript/native": "npm:typescript@^7.1.0-dev.20261202.1",
     "babel-plugin-debug-macros": "^2.0.1",
     "babel-plugin-ember-template-compilation": "^4.0.2",

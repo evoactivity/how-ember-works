@@ -1,0 +1,80 @@
+/*
+ * The values every component draws on.
+ *
+ * Colour has meaning. Ember orange is code that is running or content that can
+ * change. Copper is code at rest. Cool grey is content that never changes.
+ */
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0908;
+  --bg-panel: rgb(17 14 12 / 72%);
+
+  --ink: #efe7dc;
+  --ink-dim: #a89b8b;
+  --ink-faint: #6e6358;
+  --rule: rgb(239 231 220 / 14%);
+  --rule-strong: rgb(239 231 220 / 30%);
+
+  /* The colour of the Ember logo, from the Ember brand guidelines. */
+  --logo-red: #e04e39;
+
+  --ember: #ff6b3d;
+  --ember-bright: #ff8f5c;
+  --ember-glow: rgb(255 107 61 / 45%);
+  --ember-wash: rgb(255 107 61 / 12%);
+  --amber: #ffc56b;
+  --copper: #b0623a;
+  --static: #8a94a3;
+  --cool: #86b8cc;
+
+  --font-display: "Unbounded Variable", system-ui, sans-serif;
+  --font-text:
+    "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, "SF Mono", menlo, consolas,
+    monospace;
+
+  /* How the display face is set. */
+  --display-stretch: 100%;
+  --display-weight: 560;
+  --display-tracking: -0.02em;
+  --display-leading: 0.9;
+  --title-size: clamp(3rem, 10vw, 10.8rem);
+
+  /* The small capitals of the instrument readouts. */
+  --hud-size: 0.6875rem;
+  --hud-tracking: 0.16em;
+
+  /* The distance from the top and bottom of the window to the instruments. */
+  --edge: clamp(1.1rem, 2.4vw, 2.4rem);
+
+  /*
+   * The distance from the sides of the window to the text of a page. The
+   * instruments use it too, so that the two line up on both sides.
+   */
+  --gutter: calc(var(--edge) * 2);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Syntax colours. Shiki writes `var(--shiki-…)` into the highlighted code. */
+  --shiki-foreground: var(--ink);
+  --shiki-background: transparent;
+  --shiki-token-comment: var(--ink-faint);
+  --shiki-token-keyword: #e98a6b;
+  --shiki-token-string: #d9c08a;
+  --shiki-token-string-expression: #d9c08a;
+  --shiki-token-constant: var(--amber);
+  --shiki-token-function: var(--cool);
+  --shiki-token-parameter: var(--ember-bright);
+  --shiki-token-punctuation: var(--static);
+  --shiki-token-link: var(--cool);
+}
+
+/* On a narrow window the title fills the width. */
+@media (width < 46rem) {
+  :root {
+    --title-size: 14.5vw;
+  }
+}

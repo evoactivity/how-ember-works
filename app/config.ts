@@ -8,7 +8,8 @@ interface Config {
 
 const ENV: Config = {
   environment: import.meta.env.DEV ? 'development' : 'production',
-  rootURL: '/',
+  // Vite's `base`, which is the path the site is served from.
+  rootURL: import.meta.env.BASE_URL,
   locationType: 'history',
   EmberENV: {},
   APP: {},

@@ -1,0 +1,98 @@
+.deck {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 8rem var(--gutter) calc(var(--edge) * 3.4);
+  /* A shadow behind the text, so it reads against the wall. */
+  background: linear-gradient(
+    100deg,
+    rgb(8 6 5 / 82%) 0%,
+    rgb(8 6 5 / 50%) 45%,
+    transparent 75%
+  );
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  color: var(--ink-dim);
+}
+
+.eyebrow span:first-child {
+  color: var(--ember-bright);
+}
+
+.rule {
+  width: 3.5rem;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.heading {
+  max-width: 11em;
+  margin-top: 1.6rem;
+  font-size: clamp(2.6rem, 7.4vw, 8rem);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.summary {
+  max-width: 34em;
+  margin-top: 2rem;
+  color: var(--ink-dim);
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.45;
+}
+
+.notice {
+  max-width: 34rem;
+  margin-top: 2.6rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px dashed var(--rule-strong);
+  color: var(--ink-dim);
+}
+
+.noticeLabel {
+  margin-bottom: 0.6rem;
+  color: var(--amber);
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.link {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 250ms var(--ease);
+}
+
+.forward {
+  margin-left: auto;
+  text-align: right;
+}
+
+.linkTitle {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  font-stretch: 112%;
+  font-weight: 460;
+  letter-spacing: -0.02em;
+  transition: color 250ms var(--ease);
+}
+
+.link:hover .linkTitle {
+  color: var(--amber);
+}

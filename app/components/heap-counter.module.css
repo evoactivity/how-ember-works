@@ -1,0 +1,23 @@
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+
+.counter strong {
+  color: var(--ember-bright);
+  /* Digits of equal width, so the text does not shift as the count changes. */
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.total {
+  color: var(--ink-faint);
+}
+
+/* On a narrow window there is room for the count but not the size of the heap. */
+@media (width < 46rem) {
+  .total {
+    display: none;
+  }
+}

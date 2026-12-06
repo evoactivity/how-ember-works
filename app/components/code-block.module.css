@@ -1,0 +1,37 @@
+/* A panel of source code, framed like one of the machine's instruments. */
+.block {
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-panel);
+  backdrop-filter: blur(10px);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.75em 1.1em;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-dim);
+}
+
+.name::before {
+  width: 0.45em;
+  height: 0.45em;
+  background: var(--ember);
+  content: "";
+}
+
+.code :global(pre) {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  /* Shiki sets its own colours inline. The palette decides them here. */
+  background: transparent !important;
+  color: var(--ink);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.code :global(pre):focus-visible {
+  outline-offset: -3px;
+}

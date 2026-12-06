@@ -11,11 +11,15 @@
  */
 import Application from '@ember/application';
 
+import './styles/app.css';
+
 export default class App extends Application {
   modules = {
     ...import.meta.glob('./router.*', { eager: true }),
-    ...import.meta.glob('./routes/**/*', { eager: true }),
-    ...import.meta.glob('./templates/**/*', { eager: true }),
-    ...import.meta.glob('./services/**/*', { eager: true }),
+    ...import.meta.glob('./routes/**/*.ts', { eager: true }),
+    ...import.meta.glob('./controllers/**/*.ts', { eager: true }),
+    // Each template has a CSS module beside it, which must not be registered as a template.
+    ...import.meta.glob('./templates/**/*.gts', { eager: true }),
+    ...import.meta.glob('./services/**/*.ts', { eager: true }),
   };
 }

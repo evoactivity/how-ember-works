@@ -1,0 +1,614 @@
+/*
+ * The landing page has two layouts.
+ *
+ * The first rules below are the document layout: everything in order, top to
+ * bottom. It is what a visitor gets without JavaScript or with reduced motion.
+ *
+ * The staged layout further down pins the text to the window and times it
+ * against the scroll position, which the scroll-progress modifier writes to
+ * `--progress`.
+ */
+
+.track {
+  --progress: 0;
+  --depth: 0;
+
+  position: relative;
+}
+
+/*
+ * A shadow over the stage, so that the text reads against it.
+ *
+ * It is fixed to the window and not to the scene. If it scrolled with the
+ * scene it would end in a hard line where the scene ends, and the stage below
+ * that line would look brighter, like a band of light behind whatever follows.
+ */
+.track::before {
+  position: fixed;
+  inset: 0;
+  /* In the document layout the stage is a still picture behind all the text, so all of it is dimmed. */
+  background: rgb(8 6 5 / 84%);
+  content: "";
+  pointer-events: none;
+}
+
+.viewport {
+  /* Positioned, so that it is drawn above the shadow. */
+  position: relative;
+  display: grid;
+  gap: 5rem;
+  max-width: 62rem;
+  padding: 9rem var(--gutter) 6rem;
+}
+
+/* ---- Title ---- */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  color: var(--ink-dim);
+  animation: appear 1200ms var(--ease) 100ms both;
+}
+
+.eyebrow span:first-child {
+  color: var(--ember-bright);
+}
+
+.eyebrowRule {
+  width: 3.5rem;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.heading {
+  margin-top: 1.6rem;
+  font-size: var(--title-size);
+  text-transform: uppercase;
+}
+
+/*
+ * Each line of the title is revealed by a box in the ember colour when the
+ * page loads.
+ *
+ * The box starts with no width at the left of the word, so nothing of a line
+ * shows before its turn. It grows to the right until it covers the word, which
+ * shows on it in the dark colour of the page. Then the left edge of the box
+ * moves to the right and leaves the word behind in its own colour.
+ *
+ * The word on the box is a copy, drawn by `::after` from `data-text`. The real
+ * word is switched on underneath it while the box covers all of it.
+ *
+ * While the box covers the word, the letters of the copy show other characters
+ * and settle on the right ones from left to right. The `scramble` modifier puts
+ * what the copy shows in `--shown`. Without it the copy is the word itself.
+ */
+.line {
+  position: relative;
+  display: block;
+  width: fit-content;
+  /* Sets the lines a little further apart than the tight leading alone does. */
+  margin-block: -0.06em;
+  padding-block: 0.06em;
+}
+
+.line > span {
+  display: inline-block;
+}
+
+.hot {
+  color: var(--ember);
+  filter: drop-shadow(0 0 0.22em var(--ember-glow));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heading {
+    /* How long the box takes to cross one line, there and away again. */
+    --wipe: 950ms;
+    /* How long after one line starts the next one does. */
+    --stagger: 260ms;
+  }
+
+  .line {
+    --line-start: 250ms;
+  }
+
+  .line:nth-child(2) {
+    --line-start: calc(250ms + var(--stagger));
+  }
+
+  .line:nth-child(3) {
+    --line-start: calc(250ms + var(--stagger) * 2);
+  }
+
+  .line > span {
+    animation: uncover var(--wipe) var(--line-start) both;
+  }
+
+  /* The glow of the orange word comes on once its box has gone. */
+  .line > .hot {
+    animation:
+      uncover var(--wipe) var(--line-start) both,
+      ignite 900ms var(--ease) calc(var(--line-start) + var(--wipe)) both;
+  }
+
+  .line::after {
+    position: absolute;
+    z-index: 1;
+    /*
+     * The box is as tall as the distance from one line to the next, so the
+     * boxes of neighbouring lines meet. Each one reaches a pixel into the line
+     * above, so that no gap can show between them.
+     *
+     * It is wider than the word, more so on the right, where the letters come
+     * closer to the edge of their own space.
+     */
+    inset: calc(0.03em - 1px) -0.09em 0.03em -0.06em;
+    padding: calc(0.03em + 1px) 0.09em 0.03em 0.06em;
+    background: var(--ember);
+    color: var(--bg);
+    /* The second form gives the copy no spoken text, so a screen reader says the word once. */
+    content: var(--shown, attr(data-text));
+    content: var(--shown, attr(data-text)) / "";
+    white-space: nowrap;
+    /* At rest the box is closed, which is also how it ends. */
+    clip-path: inset(0 0 0 100%);
+    pointer-events: none;
+    animation: wipe var(--wipe) var(--line-start) both;
+  }
+}
+
+/*
+ * The box takes a third of the time to cover the word, stays for a third while
+ * the letters settle, and takes a third to leave.
+ *
+ * The curve is written out in the keyframes. Chrome ignores a custom property
+ * in a keyframe's timing function and uses the default curve instead.
+ */
+@keyframes wipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  34% {
+    clip-path: inset(0);
+  }
+
+  66% {
+    clip-path: inset(0);
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+/* The real word is switched on halfway, while the box hides the change. */
+@keyframes uncover {
+  0%,
+  50% {
+    opacity: 0;
+  }
+
+  50.01%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ignite {
+  from {
+    filter: drop-shadow(0 0 0.22em transparent);
+  }
+}
+
+.lede {
+  max-width: 27em;
+  margin-top: 2.2rem;
+  color: var(--ink-dim);
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.45;
+  animation: appear 1200ms var(--ease) 1600ms both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Beats: the captions of the descent ---- */
+
+.beats {
+  display: grid;
+  gap: 5rem;
+}
+
+.beatIndex {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 1.5rem;
+  color: var(--ember-bright);
+}
+
+.beatIndex::after {
+  width: 3.5rem;
+  height: 1px;
+  background: var(--rule-strong);
+  content: "";
+}
+
+.beatText {
+  max-width: 14em;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.7vw, 3.8rem);
+  font-stretch: 112%;
+  font-weight: 430;
+  letter-spacing: -0.022em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.beatText em {
+  color: var(--ember-bright);
+  font-style: normal;
+}
+
+.beatNote {
+  max-width: 31em;
+  margin-top: 1.6rem;
+  color: var(--ink-dim);
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.beatNote strong {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-weight: 500;
+}
+
+.source {
+  max-width: 26rem;
+  margin-top: 1.6rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.8rem;
+  margin-top: 2.2rem;
+}
+
+.enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2em;
+  padding: 1.25em 1.7em;
+  border: 1px solid var(--ember);
+  background: var(--ember-wash);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background 250ms var(--ease),
+    color 250ms var(--ease),
+    box-shadow 250ms var(--ease);
+}
+
+.enter span {
+  transition: transform 350ms var(--ease-out);
+}
+
+.enter:hover {
+  background: var(--ember);
+  box-shadow: 0 0 2.5rem var(--ember-glow);
+  color: var(--bg);
+}
+
+.enter:hover span {
+  transform: translateX(0.5em);
+}
+
+.alternative {
+  color: var(--ink-dim);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.5em;
+  transition: color 200ms var(--ease);
+}
+
+.alternative:hover {
+  color: var(--ink);
+}
+
+/* The instruments only make sense when the scene is moving. */
+.cue,
+.gauge,
+.counter {
+  display: none;
+}
+
+/* ---- The staged layout ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-js]) .track {
+    height: 760vh;
+  }
+
+  /* The staged text is on the left, so only that side is in shadow. */
+  :global(html[data-js]) .track::before {
+    background: linear-gradient(
+      100deg,
+      rgb(8 6 5 / 78%) 0%,
+      rgb(8 6 5 / 45%) 38%,
+      transparent 66%
+    );
+  }
+
+  :global(html[data-js]) .viewport {
+    position: sticky;
+    top: 0;
+    display: block;
+    max-width: none;
+    height: 100vh;
+    height: 100svh;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* The title leaves as the descent begins. */
+  :global(html[data-js]) .title {
+    --exit: clamp(0, calc(var(--progress) / var(--exit-at)), 1);
+
+    position: absolute;
+    top: 50%;
+    right: var(--gutter);
+    left: var(--gutter);
+    opacity: calc(1 - var(--exit));
+    filter: blur(calc(var(--exit) * 14px));
+    transform: translate3d(0, calc(-52% - var(--exit) * 9vh), 0);
+  }
+
+  /*
+   * The title and the captions are stacked in the same part of the window, and
+   * all but one of them is invisible at any moment. An invisible one must not
+   * take the pointer, or the text that can be seen could not be selected.
+   * The page marks the one that can be read with `data-readable`.
+   */
+  :global(html[data-js]) .title,
+  :global(html[data-js]) .beats,
+  :global(html[data-js]) .beat {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  :global(html[data-js]) .title[data-readable],
+  :global(html[data-js]) .beat[data-readable] {
+    pointer-events: auto;
+    user-select: text;
+  }
+
+  :global(html[data-js]) .beats {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    display: block;
+    width: min(46rem, calc(100vw - var(--gutter) * 2));
+    height: 100%;
+  }
+
+  /*
+   * A beat is visible between `--from` and `--to`, which the page sets on it.
+   * It fades and sharpens as it arrives, drifts upward while it is read, and
+   * leaves the same way.
+   */
+  :global(html[data-js]) .beat {
+    --visible: clamp(
+      0,
+      min(
+        calc((var(--progress) - var(--from)) / var(--fade)),
+        calc((var(--to) - var(--progress)) / var(--fade))
+      ),
+      1
+    );
+    --drift: clamp(
+      -3rem,
+      calc(((var(--from) + var(--to)) / 2 - var(--progress)) * 48rem),
+      3rem
+    );
+
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    opacity: var(--visible);
+    filter: blur(calc((1 - var(--visible)) * 8px));
+    transform: translate3d(0, calc(-50% + var(--drift)), 0);
+  }
+
+  /* Later beats sit high, above the row of cells the camera is facing. */
+  :global(html[data-js]) .high {
+    top: 15%;
+    transform: translate3d(0, var(--drift), 0);
+  }
+
+  /* The caption with the block of code starts a little lower. The cells it is about are low in the frame. */
+  :global(html[data-js]) .lower {
+    top: 20%;
+  }
+
+  /* ---- The scroll cue ---- */
+
+  :global(html[data-js]) .cue {
+    --exit: clamp(0, calc(var(--progress) / 0.025), 1);
+
+    position: absolute;
+    /* Above the Begin link, which is in the middle of the bottom row of the instruments. */
+    bottom: calc(var(--edge) + 4.4rem);
+    left: 50%;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    color: var(--ink-dim);
+    opacity: calc(1 - var(--exit));
+    transform: translateX(-50%);
+    animation: appear 1000ms var(--ease) 1900ms both;
+  }
+
+  .cueTrack {
+    position: relative;
+    width: 1px;
+    height: 3.2rem;
+    overflow: hidden;
+    background: var(--rule);
+  }
+
+  .cueTrack::after {
+    position: absolute;
+    inset: 0;
+    background: var(--ember);
+    content: "";
+    animation: fall 1900ms var(--ease) infinite;
+  }
+
+  @keyframes fall {
+    from {
+      transform: translateY(-100%);
+    }
+
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  /* ---- The depth gauge: a ruler that counts rows as the camera descends ---- */
+
+  :global(html[data-js]) .gauge {
+    --visible: clamp(
+      0,
+      min(
+        calc((var(--progress) - 0.015) / 0.03),
+        calc((0.5 - var(--progress)) / 0.04)
+      ),
+      1
+    );
+
+    position: absolute;
+    top: 50%;
+    right: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    height: 46vh;
+    color: var(--ink-dim);
+    opacity: var(--visible);
+    transform: translateY(-50%);
+  }
+
+  .gaugeRule {
+    position: relative;
+    order: 2;
+    width: 0.9rem;
+    height: 100%;
+    /* One short mark for each row and a long one every eighth row. */
+    background-image:
+      linear-gradient(var(--rule-strong) 1px, transparent 1px),
+      linear-gradient(var(--rule) 1px, transparent 1px);
+    background-position:
+      left 0 top calc(var(--depth) * 8px),
+      right 0 top calc(var(--depth) * 8px);
+    background-repeat: repeat-y;
+    background-size:
+      100% 64px,
+      50% 8px;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 22%,
+      #000 78%,
+      transparent
+    );
+  }
+
+  .gaugeRule::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: -0.5rem;
+    height: 1px;
+    background: var(--ember);
+    box-shadow: 0 0 0.6rem var(--ember);
+    content: "";
+  }
+
+  .gaugeReadout {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 0.9em;
+    row-gap: 0.25em;
+    text-align: right;
+  }
+
+  .gaugeReadout span {
+    color: var(--ink-faint);
+  }
+
+  .gaugeReadout strong {
+    color: var(--ink);
+    /* An address is written with a lower-case x. */
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  /* ---- The count of cells in use ---- */
+
+  :global(html[data-js]) .counter {
+    --visible: clamp(0, calc((var(--progress) - 0.47) / 0.03), 1);
+
+    position: absolute;
+    /* Below the readings in the top right of the instruments. */
+    top: calc(var(--edge) + 5.5rem);
+    right: var(--gutter);
+    display: grid;
+    justify-items: end;
+    gap: 0.35em;
+    color: var(--ink-faint);
+    opacity: var(--visible);
+  }
+
+  .counter strong {
+    color: var(--ember-bright);
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-shadow: 0 0 0.5em var(--ember-glow);
+  }
+}
+
+@media (width < 46rem) {
+  /* The ruler alone, without its numbers, on a narrow window. */
+  .gaugeReadout {
+    display: none;
+  }
+
+  /* On a narrow window the Begin link has a row of its own, so it is higher. */
+  :global(html[data-js]) .cue {
+    bottom: calc(var(--edge) + 6.6rem);
+  }
+
+  /*
+   * The large count would lie over the caption on a narrow window. The same
+   * number is in the readings at the top right.
+   */
+  :global(html[data-js]) .counter {
+    display: none;
+  }
+}

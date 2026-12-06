@@ -1,0 +1,66 @@
+/*
+ * The links move the scene by scrolling the page. Without JavaScript, or
+ * with reduced motion, the page is an ordinary document with nothing to step
+ * through, so they are not shown.
+ */
+/*
+ * The whole area takes the pointer, and not only the links in it. A press on
+ * the gap between them, or on Next when it cannot be pressed, must not fall
+ * through to the page, where it would count as the visitor taking over.
+ */
+.stepper {
+  display: none;
+  align-items: center;
+  gap: 1.1em;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-js]) .stepper {
+    display: flex;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.85em 1.2em;
+  border: 1px solid var(--rule-strong);
+  background: rgb(8 6 5 / 55%);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 250ms var(--ease),
+    background 250ms var(--ease),
+    box-shadow 250ms var(--ease),
+    opacity 250ms var(--ease);
+}
+
+.button span {
+  color: var(--ember-bright);
+}
+
+.button:hover {
+  border-color: var(--ember);
+  background: var(--ember-wash);
+}
+
+/* Next at the last step. It keeps its place so that Previous does not move. */
+.unavailable,
+.unavailable:hover {
+  border-color: var(--rule-strong);
+  background: rgb(8 6 5 / 55%);
+  opacity: 0.35;
+}
+
+/* The first thing to press on the page. */
+.begin {
+  padding: 1.1em 1.7em;
+  border-color: var(--ember);
+  background: var(--ember-wash);
+}
+
+.begin:hover {
+  box-shadow: 0 0 2.5rem var(--ember-glow);
+}

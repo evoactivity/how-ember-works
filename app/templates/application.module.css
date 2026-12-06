@@ -1,0 +1,20 @@
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.skip {
+  position: fixed;
+  top: var(--edge);
+  left: 50%;
+  z-index: 20;
+  padding: 0.6em 1.2em;
+  background: var(--ember);
+  color: var(--bg);
+  text-decoration: none;
+  transform: translate(-50%, -400%);
+}
+
+.skip:focus {
+  transform: translate(-50%, 0);
+}
