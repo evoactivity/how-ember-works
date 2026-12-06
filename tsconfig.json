@@ -9,13 +9,13 @@
       "@embroider/core/virtual",
       "@svg-jar/plugin/client/ember",
       "vite/client",
-      "@glint/ember-tsc/types",
-    ],
+      "@glint/ember-tsc/types"
+    ]
   },
   "contentMappers": [
     {
       "package": "ember-content-mapper",
-      "extensions": [".gts", ".gjs"],
-    },
-  ],
+      "extensions": [".gts", ".gjs"]
+    }
+  ]
 }

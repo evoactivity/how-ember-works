@@ -1,6 +1,6 @@
-import { assert as emberAssert } from "@ember/debug";
-import { module, test } from "qunit";
-import { isTesting } from "@embroider/macros";
+import { assert as emberAssert } from '@ember/debug';
+import { module, test } from 'qunit';
+import { isTesting } from '@embroider/macros';
 
 /**
  * Addons such as ember-window-mock read `isTesting()` when their module loads,
@@ -8,7 +8,7 @@ import { isTesting } from "@embroider/macros";
  */
 const isTestingAtLoad = isTesting();
 
-module("@embroider/macros | runtime mode in tests", function () {
+module('@embroider/macros | runtime mode in tests', function () {
   /**
    * In compile-time mode `isTesting()` is inlined as `false` at build time,
    * regardless of what the runtime global config says. Only when the test
@@ -16,11 +16,11 @@ module("@embroider/macros | runtime mode in tests", function () {
    * EMBER_ENV=test) does `isTesting()` reflect the value set by
    * `setTesting(true)` in tests/test-helper.ts.
    */
-  test("isTesting() is true", function (assert) {
+  test('isTesting() is true', function (assert) {
     assert.true(isTesting());
   });
 
-  test("isTesting() is true when a module loads", function (assert) {
+  test('isTesting() is true when a module loads', function (assert) {
     assert.true(isTestingAtLoad);
   });
 
@@ -30,7 +30,7 @@ module("@embroider/macros | runtime mode in tests", function () {
    * from production bundles, so this also doubles as a sanity check that
    * the test build keeps DEBUG enabled.
    */
-  test("@ember/debug assert throws when the condition is false", function (assert) {
-    assert.throws(() => emberAssert("string", false));
+  test('@ember/debug assert throws when the condition is false', function (assert) {
+    assert.throws(() => emberAssert('string', false));
   });
 });

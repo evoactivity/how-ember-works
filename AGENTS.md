@@ -1,4 +1,5 @@
 <!-- ember.nvp:start -->
+
 # how-ember-works
 
 An Ember app, generated with [ember.nvp](https://github.com/NullVoxPopuli/ember.nvp).
@@ -104,6 +105,7 @@ From `imports` in `package.json`:
   pnpm build:test
   pnpm test:ci --test_page "tests/index.html?hidepassed&filter=<text>"
   ```
+
 - Read state from the DOM with `assert.dom()` from qunit-dom.
 
 ## Server-side rendering (vite-ember-ssr)
@@ -129,4 +131,5 @@ Use [ember-page-title](https://github.com/ember-cli/ember-page-title):
 - `pnpm lint:types` checks the types, templates included.
   Use it, not plain `tsc`: without `--runExternalCode`, `tsc` cannot read `.gts` and `.gjs` files.
 - Imports of `.gts` and `.gjs` modules must include the extension.
+
 <!-- ember.nvp:end -->

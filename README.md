@@ -46,9 +46,7 @@ The build puts the icons into a sprite sheet.
 ```gjs
 import Arrow from "#app/icons/arrow.svg";
 
-<template>
-  <Arrow class="icon" aria-hidden="true" />
-</template>
+<template><Arrow class="icon" aria-hidden="true" /></template>
 ```
 
 ### Prettier

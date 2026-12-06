@@ -5,7 +5,7 @@
  *
  * Handles: (G)TS + (G)JS, QUnit, Supporting Node files
  */
-import { ember } from "ember-eslint";
+import { ember } from 'ember-eslint';
 
 export default [
   ...ember.recommended(import.meta.dirname),
