@@ -7,14 +7,26 @@ An Ember app, generated with [ember.nvp](https://github.com/NullVoxPopuli/ember.
 
 After a change, run these scripts in this order:
 
-1. `pnpm build`
+1. `pnpm lint`
+2. `pnpm test`
+3. `pnpm build`
 
 ## Scripts
 
 - `pnpm build`: `vite build`
 - `pnpm dev`: `vite`
 - `pnpm preview`: `vite preview`
-- `pnpm start`: `vite`
+- `pnpm start`: `vite preview`
+- `pnpm lint:eslint`: `eslint . --cache`
+- `pnpm lint:eslint:fix`: `eslint . --fix`
+- `pnpm lint`: `concurrently "pnpm:lint:*(!fix)" --names "lint:" --prefixColors auto`
+- `pnpm lint:fix`: `concurrently "pnpm:lint:*:fix" --names "fix:" --prefixColors auto && pnpm format`
+- `pnpm format`: `prettier --write .`
+- `pnpm lint:prettier`: `prettier --check .`
+- `pnpm build:test`: `EMBER_ENV=test NODE_ENV=development vite build --mode development`
+- `pnpm test:ci`: `testem ci --port 0`
+- `pnpm test`: `pnpm build:test && pnpm test:ci`
+- `pnpm lint:types`: `tsc --noEmit --runExternalCode`
 
 ## Modern Ember
 
