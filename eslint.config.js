@@ -8,6 +8,9 @@
 import { ember } from 'ember-eslint';
 
 export default [
+  // These files run inside the Ember source checkout's module graph (see tools/trace/run.mjs),
+  // so their imports of Ember internals cannot be resolved from this project.
+  { ignores: ['tools/trace/recorder.ts', 'tools/trace/scenarios/**'] },
   ...ember.recommended(import.meta.dirname),
   // your modifications here
   // see: https://eslint.org/docs/user-guide/configuring/configuration-files#how-do-overrides-work

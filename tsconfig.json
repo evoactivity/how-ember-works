@@ -1,6 +1,11 @@
 {
   "extends": "@ember/app-tsconfig",
-  "exclude": ["dist", "node_modules"],
+  "exclude": [
+    "dist",
+    "node_modules",
+    "tools/trace/recorder.ts",
+    "tools/trace/scenarios"
+  ],
   "compilerOptions": {
     "allowJs": true,
     "lib": ["esnext", "dom", "dom.iterable"],
