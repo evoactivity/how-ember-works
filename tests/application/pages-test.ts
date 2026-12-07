@@ -187,16 +187,29 @@ module('Application | pages', function (hooks) {
     assert.dom('[data-scene="descent"] button').doesNotExist();
   });
 
-  test('a deck page has no links for stepping through a scene', async function (assert) {
+  test('a chapter page has no links for stepping through a scene', async function (assert) {
     await visit('/the-machine');
 
     assert.dom('[data-scene-stepper]').doesNotExist();
   });
 
-  test('the landing page links to every deck', async function (assert) {
+  test('the landing page links to every chapter', async function (assert) {
     await visit('/');
 
-    assert.dom('#decks ol a').exists({ count: CHAPTERS.length });
+    assert.dom('#index ol a').exists({ count: CHAPTERS.length });
+  });
+
+  test('the Index link in the instruments points at the index', async function (assert) {
+    await visit('/the-machine');
+
+    assert.dom('header nav a:nth-child(2)').hasAttribute('href', '/#index');
+  });
+
+  test('the landing page offers to start at the first chapter', async function (assert) {
+    await visit('/');
+    await click('[data-scene="descent"] a[href="/why-a-virtual-machine"]');
+
+    assert.strictEqual(currentURL(), '/why-a-virtual-machine');
   });
 
   test('the landing page leads into the machine', async function (assert) {
@@ -207,7 +220,7 @@ module('Application | pages', function (hooks) {
   });
 
   for (const chapter of CHAPTERS) {
-    test(`the deck "${chapter.title}" has a page`, async function (assert) {
+    test(`the chapter "${chapter.title}" has a page`, async function (assert) {
       await visit(`/${chapter.slug}`);
 
       assert.dom('h1').hasText(chapter.title);
@@ -215,7 +228,7 @@ module('Application | pages', function (hooks) {
     });
   }
 
-  test('the next link on a deck opens the next deck', async function (assert) {
+  test('the next link on a chapter opens the next chapter', async function (assert) {
     await visit('/the-machine');
     await click('article nav a:last-child');
 
@@ -258,7 +271,7 @@ module('Application | pages', function (hooks) {
     assert.dom('header [data-heap-counter]').includesText('1,048,576 cells');
   });
 
-  test('the heap counter shows every cell written on a deck page', async function (assert) {
+  test('the heap counter shows every cell written on a chapter page', async function (assert) {
     await visit('/the-machine');
 
     assert.dom('[data-heap-counter] strong').hasText(String(heap.template.end));
@@ -277,7 +290,7 @@ module('Application | pages', function (hooks) {
     const links = find('header nav')?.getBoundingClientRect();
     const counter = find('[data-heap-counter]')?.getBoundingClientRect();
     const title = find('[data-scene="descent"] h1')?.getBoundingClientRect();
-    const decks = find('#decks > header')?.getBoundingClientRect();
+    const index = find('#index > header')?.getBoundingClientRect();
 
     assert.strictEqual(
       Math.round(links?.left ?? -1),
@@ -285,15 +298,15 @@ module('Application | pages', function (hooks) {
     );
     assert.strictEqual(
       Math.round(links?.left ?? -1),
-      Math.round(decks?.left ?? -2),
+      Math.round(index?.left ?? -2),
     );
     assert.strictEqual(
       Math.round(counter?.right ?? -1),
-      Math.round(decks?.right ?? -2),
+      Math.round(index?.right ?? -2),
     );
   });
 
-  test('the instruments line up with the text of a deck page on both sides', async function (assert) {
+  test('the instruments line up with the text of a chapter page on both sides', async function (assert) {
     await visit('/the-machine');
 
     const links = find('header nav')?.getBoundingClientRect();

@@ -1,7 +1,12 @@
 export interface Part {
   title: string;
-  /** One sentence shown above the part's chapters on the contents page. */
+  /** One sentence shown above the part's chapters in the index. */
   summary: string;
+  /**
+   * False for the closing part, which stands apart from the sectors and has no
+   * letter. Every other part is a sector, lettered from A in reading order.
+   */
+  isSector: boolean;
 }
 
 export interface Chapter {
@@ -21,27 +26,40 @@ const COMPILE: Part = {
   title: 'From template to program',
   summary:
     'What your build produces, what the browser receives, and what it turns that into.',
+  isSector: true,
 };
 
 const RENDER: Part = {
   title: 'The first render',
   summary:
     'A small machine executes the program and builds real DOM, one instruction at a time.',
+  isSector: true,
 };
 
 const UPDATE: Part = {
   title: 'When state changes',
   summary:
     'How Ember knows what changed, and why it can leave almost everything alone.',
+  isSector: true,
 };
 
-const APPLICATION: Part = {
-  title: 'The whole application',
+const BEYOND: Part = {
+  title: 'Beyond the first page',
   summary:
-    'Components, routes and server rendering, and an honest account of the trade-offs.',
+    'How routes reach the renderer, and how the same program runs on a server and in the browser.',
+  isSector: true,
 };
 
-export const PARTS: Part[] = [COMPILE, RENDER, UPDATE, APPLICATION];
+const CLOSING: Part = {
+  title: 'Closing',
+  summary: 'What this design is good at, and what it costs.',
+  isSector: false,
+};
+
+export const PARTS: Part[] = [COMPILE, RENDER, UPDATE, BEYOND, CLOSING];
+
+/** The parts that are sectors. The closing part is not one. */
+export const SECTORS: Part[] = PARTS.filter((part) => part.isSector);
 
 export const CHAPTERS: Chapter[] = [
   {
@@ -86,13 +104,21 @@ export const CHAPTERS: Chapter[] = [
     part: RENDER,
   },
   {
+    slug: 'components',
+    title: 'Components',
+    summary:
+      'What a component is to the machine, why its constructor runs once, and how arguments stay live without being copied.',
+    interactive: 'One component invocation, instruction by instruction.',
+    part: RENDER,
+  },
+  {
     slug: 'one-render-writes-the-next',
     title: 'One render writes the next',
     summary:
       'While the first render runs, it records a second, much smaller program that knows how to update only the parts that can change.',
     interactive:
       'The stepper again, with the update program growing beside it.',
-    part: RENDER,
+    part: UPDATE,
   },
   {
     slug: 'tags-and-revisions',
@@ -120,20 +146,13 @@ export const CHAPTERS: Chapter[] = [
     part: UPDATE,
   },
   {
-    slug: 'components',
-    title: 'Components',
+    slug: 'routes-are-components',
+    title: 'Routes are components',
     summary:
-      'What a component is to the machine, why its constructor runs once, and how arguments stay live without being copied.',
-    interactive: 'One component invocation, instruction by instruction.',
-    part: APPLICATION,
-  },
-  {
-    slug: 'from-page-load-to-route',
-    title: 'From page load to a rendered route',
-    summary:
-      'Everything between the script tag and a full page: the application, its services, the router and nested outlets.',
-    interactive: 'A timeline of the boot that you can scrub through.',
-    part: APPLICATION,
+      'How the application starts, how a URL becomes a chain of route components, and why changing route is an ordinary update.',
+    interactive:
+      'A small app with nested routes. Change the URL and watch which route components are kept and which are replaced.',
+    part: BEYOND,
   },
   {
     slug: 'server-rendering',
@@ -142,7 +161,7 @@ export const CHAPTERS: Chapter[] = [
       'The same program runs on a server and in the browser. In the browser it adopts the HTML that is already there.',
     interactive:
       'This page, with the markers the server left behind made visible.',
-    part: APPLICATION,
+    part: BEYOND,
   },
   {
     slug: 'trade-offs',
@@ -150,7 +169,7 @@ export const CHAPTERS: Chapter[] = [
     summary:
       'What this design is good at, what it costs, and how it compares with a virtual DOM and with signals.',
     interactive: 'A comparison you can sort by what matters to you.',
-    part: APPLICATION,
+    part: CLOSING,
   },
 ];
 
@@ -163,6 +182,28 @@ export function findChapter(slug: string): Chapter {
 /** The chapter's position in the reading order, starting at 1. */
 export function getChapterNumber(chapter: Chapter): number {
   return CHAPTERS.indexOf(chapter) + 1;
+}
+
+/**
+ * The chapter's number as the site shows it, in hexadecimal like an address
+ * in the heap: `0x01` to `0x0D`.
+ */
+export function formatChapterNumber(chapter: Chapter): string {
+  return `0x${getChapterNumber(chapter).toString(16).toUpperCase().padStart(2, '0')}`;
+}
+
+/** The part's letter, from A, or null for the closing part, which is not a sector. */
+export function getSectorLetter(part: Part): string | null {
+  const index = SECTORS.indexOf(part);
+
+  return index < 0 ? null : String.fromCharCode(65 + index);
+}
+
+/** What a part is called above its title: Sector A to D, or Closing. */
+export function getPartLabel(part: Part): string {
+  const letter = getSectorLetter(part);
+
+  return letter ? `Sector ${letter}` : 'Closing';
 }
 
 export function getPreviousChapter(chapter: Chapter): Chapter | undefined {

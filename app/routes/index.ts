@@ -34,7 +34,7 @@ export default class IndexRoute extends Route {
     this.stage.direct('descent');
   }
 
-  /** The deck pages have no scene of their own yet. They show the stage at rest. */
+  /** The chapter pages have no scene of their own yet. They show the stage at rest. */
   deactivate(): void {
     this.sceneSteps.leave();
     this.stage.direct('idle');

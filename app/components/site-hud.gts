@@ -41,15 +41,15 @@ export default class SiteHud extends Component {
   }
 
   /**
-   * On the landing page the list of decks is further down the same page, so
+   * On the landing page the index is further down the same page, so
    * the link scrolls to it. From any other page the link is followed as usual.
    */
-  showDecks = (event: Event): void => {
-    const decks = document.getElementById('decks');
-    if (!decks) return;
+  showIndex = (event: Event): void => {
+    const index = document.getElementById('index');
+    if (!index) return;
 
     event.preventDefault();
-    decks.scrollIntoView();
+    index.scrollIntoView();
   };
 
   <template>
@@ -74,7 +74,7 @@ export default class SiteHud extends Component {
       <header class={{styles.top}}>
         <nav class="hud {{styles.nav}}" aria-label="Site">
           <LinkTo @route="index" @query={{hash step=null}}>Home</LinkTo>
-          <a href="{{rootURL}}#decks" {{on "click" this.showDecks}}>Index</a>
+          <a href="{{rootURL}}#index" {{on "click" this.showIndex}}>Index</a>
           <a
             class={{styles.source}}
             href="https://github.com/evoactivity/how-ember-works"

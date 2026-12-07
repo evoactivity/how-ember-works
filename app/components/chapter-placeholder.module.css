@@ -1,4 +1,4 @@
-.deck {
+.chapter {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -23,6 +23,16 @@
 
 .eyebrow span:first-child {
   color: var(--ember-bright);
+}
+
+/*
+ * A chapter number is written like an address in the heap, with a lower-case
+ * x. The selector names its container as well, so that it wins over the global
+ * capitals of `.hud`.
+ */
+.eyebrow .number,
+.link .number {
+  text-transform: none;
 }
 
 .rule {

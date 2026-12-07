@@ -1,4 +1,4 @@
-.manifest {
+.index {
   position: relative;
   padding: 9rem var(--gutter) 10rem;
   /* The stage stays visible at the top and is covered further down, so the list reads. */
@@ -65,7 +65,7 @@
   color: var(--ink-dim);
 }
 
-.deck {
+.chapter {
   position: relative;
   display: grid;
   grid-template-columns: 3.2rem minmax(0, 1fr);
@@ -77,12 +77,12 @@
   transition: padding 400ms var(--ease-out);
 }
 
-li:first-child > .deck {
+li:first-child > .chapter {
   border-top: 0;
 }
 
-/* A line of light sweeps under a deck when it is pointed at. */
-.deck::after {
+/* A line of light sweeps under a chapter when it is pointed at. */
+.chapter::after {
   position: absolute;
   right: 0;
   bottom: -1px;
@@ -100,13 +100,13 @@ li:first-child > .deck {
   transition: transform 600ms var(--ease-out);
 }
 
-.deck:hover,
-.deck:focus-visible {
+.chapter:hover,
+.chapter:focus-visible {
   padding-left: 1rem;
 }
 
-.deck:hover::after,
-.deck:focus-visible::after {
+.chapter:hover::after,
+.chapter:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -114,6 +114,14 @@ li:first-child > .deck {
   grid-row: span 2;
   padding-top: 0.55em;
   color: var(--ember-bright);
+}
+
+/*
+ * The number is written like an address in the heap, with a lower-case x. The
+ * selector names the link as well, so that it wins over the global capitals of `.hud`.
+ */
+.chapter .number {
+  text-transform: none;
 }
 
 .title {
@@ -126,7 +134,7 @@ li:first-child > .deck {
   transition: color 250ms var(--ease);
 }
 
-.deck:hover .title {
+.chapter:hover .title {
   color: var(--amber);
 }
 
@@ -146,7 +154,7 @@ li:first-child > .deck {
 }
 
 @media (width >= 62rem) {
-  .deck {
+  .chapter {
     grid-template-columns: 3.2rem minmax(0, 1fr) auto;
   }
 

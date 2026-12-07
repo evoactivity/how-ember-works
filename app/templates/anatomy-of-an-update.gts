@@ -1,3 +1,3 @@
-import DeckPlaceholder from '#components/deck-placeholder.gts';
+import ChapterPlaceholder from '#components/chapter-placeholder.gts';
 
-<template><DeckPlaceholder @slug="anatomy-of-an-update" /></template>
+<template><ChapterPlaceholder @slug="anatomy-of-an-update" /></template>

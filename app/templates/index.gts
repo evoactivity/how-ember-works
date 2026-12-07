@@ -7,7 +7,7 @@ import { trustHTML } from '@ember/template';
 import { modifier } from 'ember-modifier';
 
 import CodeBlock from '#components/code-block.gts';
-import DeckManifest from '#components/deck-manifest.gts';
+import ChapterIndex from '#components/chapter-index.gts';
 import pageTitle from '#app/helpers/page-title.ts';
 import scramble from '#app/modifiers/scramble.ts';
 import scrollProgress from '#app/modifiers/scroll-progress.ts';
@@ -255,7 +255,7 @@ export default class Landing extends Component {
                 @route="why-a-virtual-machine"
                 class="hud {{styles.alternative}}"
               >
-                Or start at deck 01
+                Or start at the beginning
               </LinkTo>
             </p>
           </li>
@@ -280,6 +280,6 @@ export default class Landing extends Component {
 
     </div>
 
-    <DeckManifest />
+    <ChapterIndex />
   </template>
 }

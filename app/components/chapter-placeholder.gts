@@ -2,35 +2,33 @@ import Component from '@glimmer/component';
 import { LinkTo } from '@ember/routing';
 
 import {
-  CHAPTERS,
   findChapter,
-  getChapterNumber,
+  formatChapterNumber,
   getNextChapter,
+  getPartLabel,
   getPreviousChapter,
   type Chapter,
 } from '#app/chapters.ts';
 import pageTitle from '#app/helpers/page-title.ts';
 
-import styles from './deck-placeholder.module.css';
+import styles from './chapter-placeholder.module.css';
 
-interface DeckPlaceholderSignature {
+interface ChapterPlaceholderSignature {
   Args: { slug: string };
 }
 
-const deckCount = CHAPTERS.length;
-
-function formatNumber(number: number): string {
-  return String(number).padStart(2, '0');
-}
-
-/** The page of a deck whose scene has not been built yet. */
-export default class DeckPlaceholder extends Component<DeckPlaceholderSignature> {
+/** The page of a chapter whose scene has not been built yet. */
+export default class ChapterPlaceholder extends Component<ChapterPlaceholderSignature> {
   get chapter(): Chapter {
     return findChapter(this.args.slug);
   }
 
   get number(): string {
-    return formatNumber(getChapterNumber(this.chapter));
+    return formatChapterNumber(this.chapter);
+  }
+
+  get partLabel(): string {
+    return getPartLabel(this.chapter.part);
   }
 
   get previous(): Chapter | undefined {
@@ -44,9 +42,11 @@ export default class DeckPlaceholder extends Component<DeckPlaceholderSignature>
   <template>
     {{pageTitle this.chapter.title}}
 
-    <article class={{styles.deck}}>
+    <article class={{styles.chapter}}>
       <p class="hud {{styles.eyebrow}}">
-        <span>Deck {{this.number}} / {{deckCount}}</span>
+        <span>{{this.partLabel}}
+          ·
+          <span class={{styles.number}}>{{this.number}}</span></span>
         <span class={{styles.rule}} aria-hidden="true"></span>
         <span>{{this.chapter.part.title}}</span>
       </p>
@@ -56,16 +56,18 @@ export default class DeckPlaceholder extends Component<DeckPlaceholderSignature>
 
       <aside class={{styles.notice}}>
         <p class="hud {{styles.noticeLabel}}">In construction</p>
-        <p>This deck is not built yet. It will be built around one thing you can
-          operate.
+        <p>This chapter is not built yet. It will be built around one thing you
+          can operate.
           {{this.chapter.interactive}}</p>
       </aside>
 
-      <nav class={{styles.pager}} aria-label="Previous and next deck">
+      <nav class={{styles.pager}} aria-label="Previous and next chapter">
         {{#if this.previous}}
           <LinkTo @route={{this.previous.slug}} class={{styles.link}}>
-            <span class="hud">← Deck
-              {{formatNumber (getChapterNumber this.previous)}}</span>
+            <span class="hud">←
+              <span class={{styles.number}}>{{formatChapterNumber
+                  this.previous
+                }}</span></span>
             <span class={{styles.linkTitle}}>{{this.previous.title}}</span>
           </LinkTo>
         {{else}}
@@ -80,8 +82,9 @@ export default class DeckPlaceholder extends Component<DeckPlaceholderSignature>
             @route={{this.next.slug}}
             class="{{styles.link}} {{styles.forward}}"
           >
-            <span class="hud">Deck
-              {{formatNumber (getChapterNumber this.next)}}
+            <span class="hud"><span
+                class={{styles.number}}
+              >{{formatChapterNumber this.next}}</span>
               →</span>
             <span class={{styles.linkTitle}}>{{this.next.title}}</span>
           </LinkTo>

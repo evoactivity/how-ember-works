@@ -1,3 +1,3 @@
-import DeckPlaceholder from '#components/deck-placeholder.gts';
+import ChapterPlaceholder from '#components/chapter-placeholder.gts';
 
-<template><DeckPlaceholder @slug="tags-and-revisions" /></template>
+<template><ChapterPlaceholder @slug="tags-and-revisions" /></template>

@@ -1,3 +1,3 @@
-import DeckPlaceholder from '#components/deck-placeholder.gts';
+import ChapterPlaceholder from '#components/chapter-placeholder.gts';
 
-<template><DeckPlaceholder @slug="why-a-virtual-machine" /></template>
+<template><ChapterPlaceholder @slug="why-a-virtual-machine" /></template>

@@ -139,6 +139,7 @@ Use [ember-page-title](https://github.com/ember-cli/ember-page-title):
 Read `docs/handover.md` before starting. It gives the state of the work, how the code is arranged and what to do next.
 
 - `docs/creative-direction.md` records the concept and every piece of direction from Liam. Add to its feedback log whenever he gives direction.
+- `docs/content-architecture.md` gives the reader, the promise, the names and the order of the chapters.
 - `docs/technical-map.md` is the source of facts for the site's text.
 - Each route and component has its own CSS module beside it (`foo.gts` and `foo.module.css`). The only global styles are in `app/styles`.
 - Three.js is imported only inside `app/stage`.

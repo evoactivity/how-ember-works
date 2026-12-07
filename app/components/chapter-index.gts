@@ -2,52 +2,46 @@ import { LinkTo } from '@ember/routing';
 
 import {
   CHAPTERS,
-  getChapterNumber,
+  formatChapterNumber,
   getChaptersInPart,
+  getPartLabel,
   PARTS,
+  SECTORS,
 } from '#app/chapters.ts';
 
-import styles from './deck-manifest.module.css';
+import styles from './chapter-index.module.css';
 
-const deckCount = CHAPTERS.length;
-const partCount = PARTS.length;
+const chapterCount = CHAPTERS.length;
+const sectorCount = SECTORS.length;
 
-function formatNumber(number: number): string {
-  return String(number).padStart(2, '0');
-}
-
-function getPartLetter(index: number): string {
-  return String.fromCharCode(65 + index);
-}
-
-/** The contents of the site: every deck of the machine, in the order they are visited. */
+/** The contents of the site: every chapter, grouped into sectors, in reading order. */
 <template>
-  <section id="decks" class={{styles.manifest}}>
+  <section id="index" class={{styles.index}}>
     <header class={{styles.header}}>
       <h2 class="display {{styles.heading}}">Index</h2>
       <p class="hud {{styles.count}}">
-        {{deckCount}}
-        decks
+        {{chapterCount}}
+        chapters
         <span aria-hidden="true">·</span>
-        {{partCount}}
+        {{sectorCount}}
         sectors
       </p>
     </header>
 
-    {{#each PARTS as |part index|}}
+    {{#each PARTS as |part|}}
       <section class={{styles.part}}>
         <header class={{styles.partHeader}}>
-          <p class="hud {{styles.partLabel}}">Sector {{getPartLetter index}}</p>
+          <p class="hud {{styles.partLabel}}">{{getPartLabel part}}</p>
           <h3 class={{styles.partTitle}}>{{part.title}}</h3>
           <p class={{styles.partSummary}}>{{part.summary}}</p>
         </header>
 
-        <ol class={{styles.decks}}>
+        <ol class={{styles.chapters}}>
           {{#each (getChaptersInPart part) as |chapter|}}
             <li>
-              <LinkTo @route={{chapter.slug}} class={{styles.deck}}>
-                <span class="hud {{styles.number}}">{{formatNumber
-                    (getChapterNumber chapter)
+              <LinkTo @route={{chapter.slug}} class={{styles.chapter}}>
+                <span class="hud {{styles.number}}">{{formatChapterNumber
+                    chapter
                   }}</span>
                 <span class={{styles.title}}>{{chapter.title}}</span>
                 <span class={{styles.summary}}>{{chapter.summary}}</span>

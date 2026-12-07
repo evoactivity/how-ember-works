@@ -1,3 +1,3 @@
-import DeckPlaceholder from '#components/deck-placeholder.gts';
+import ChapterPlaceholder from '#components/chapter-placeholder.gts';
 
-<template><DeckPlaceholder @slug="one-render-writes-the-next" /></template>
+<template><ChapterPlaceholder @slug="one-render-writes-the-next" /></template>
