@@ -66,7 +66,7 @@ module('Rendering | ChapterPlaceholder', function (hooks) {
     setupRouter(this.owner);
 
     await render(
-      <template><ChapterPlaceholder @slug="trade-offs" /></template>,
+      <template><ChapterPlaceholder @slug="was-it-worth-it" /></template>,
     );
 
     assert.dom('nav a').exists({ count: 1 });
@@ -76,7 +76,7 @@ module('Rendering | ChapterPlaceholder', function (hooks) {
     setupRouter(this.owner);
 
     await render(
-      <template><ChapterPlaceholder @slug="trade-offs" /></template>,
+      <template><ChapterPlaceholder @slug="was-it-worth-it" /></template>,
     );
 
     assert.dom('article > p:first-child').includesText('Closing · 0x0D');

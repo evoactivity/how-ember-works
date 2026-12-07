@@ -164,8 +164,8 @@ export const CHAPTERS: Chapter[] = [
     part: BEYOND,
   },
   {
-    slug: 'trade-offs',
-    title: 'Trade-offs',
+    slug: 'was-it-worth-it',
+    title: 'Was it worth it?',
     summary:
       'What this design is good at, what it costs, and how it compares with a virtual DOM and with signals.',
     interactive: 'A comparison you can sort by what matters to you.',

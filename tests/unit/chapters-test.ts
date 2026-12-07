@@ -46,7 +46,7 @@ module('Unit | chapters', function () {
 
   test('the first chapter has no previous chapter and the last has no next chapter', function (assert) {
     const first = findChapter('why-a-virtual-machine');
-    const last = findChapter('trade-offs');
+    const last = findChapter('was-it-worth-it');
 
     assert.strictEqual(CHAPTERS[0], first);
     assert.strictEqual(CHAPTERS.at(-1), last);
@@ -68,12 +68,12 @@ module('Unit | chapters', function () {
     assert.false(PARTS.at(-1)?.isSector);
   });
 
-  test('the closing part holds only the trade-offs chapter', function (assert) {
+  test('the closing part holds only the chapter that asks whether it was worth it', function (assert) {
     const closing = PARTS.find((part) => !part.isSector);
 
     assert.deepEqual(
       closing ? getChaptersInPart(closing).map((chapter) => chapter.slug) : [],
-      ['trade-offs'],
+      ['was-it-worth-it'],
     );
   });
 
@@ -93,7 +93,7 @@ module('Unit | chapters', function () {
         'conditionals-and-lists',
         'routes-are-components',
         'server-rendering',
-        'trade-offs',
+        'was-it-worth-it',
       ],
     );
   });
@@ -107,7 +107,10 @@ module('Unit | chapters', function () {
       formatChapterNumber(findChapter('conditionals-and-lists')),
       '0x0A',
     );
-    assert.strictEqual(formatChapterNumber(findChapter('trade-offs')), '0x0D');
+    assert.strictEqual(
+      formatChapterNumber(findChapter('was-it-worth-it')),
+      '0x0D',
+    );
   });
 
   test('sectors are lettered from A, and the closing part has no letter', function (assert) {
@@ -115,7 +118,10 @@ module('Unit | chapters', function () {
       SECTORS.map((part) => getSectorLetter(part)),
       ['A', 'B', 'C', 'D'],
     );
-    assert.strictEqual(getSectorLetter(findChapter('trade-offs').part), null);
+    assert.strictEqual(
+      getSectorLetter(findChapter('was-it-worth-it').part),
+      null,
+    );
   });
 
   test('a part is labelled with its sector, or as the closing part', function (assert) {
@@ -131,7 +137,10 @@ module('Unit | chapters', function () {
       getPartLabel(findChapter('server-rendering').part),
       'Sector D',
     );
-    assert.strictEqual(getPartLabel(findChapter('trade-offs').part), 'Closing');
+    assert.strictEqual(
+      getPartLabel(findChapter('was-it-worth-it').part),
+      'Closing',
+    );
   });
 
   test('looking up an unknown slug throws', function (assert) {
